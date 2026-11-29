@@ -17,4 +17,21 @@ export class HtmlCours {
   toggle(newInd: number) {
     this.indexPage.update((index) => newInd);
   }
+
+  addIndex(actualInd: number) {
+    console.log();
+    if (actualInd < 3) {
+      console.log('✅ add index');
+      this.indexPage.update((index) => actualInd + 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  soustractIndex(actualInd: number) {
+    if (actualInd > 0) {
+      console.log('✅ subs index');
+      this.indexPage.update((index) => actualInd - 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
 }

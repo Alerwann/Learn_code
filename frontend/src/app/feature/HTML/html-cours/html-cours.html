@@ -1,9 +1,9 @@
 <div class="pt-8 w-full flex flex-col items-center">
-  <h2
+  <!-- <h2
     class="mb-8 pt-12 text-green-500 text-shadow-green-300 text-shadow-[0px_0px_16px] text-6xl text-center"
   >
     L'apprentissage
-  </h2>
+  </h2> -->
 
   <ul
     class="flex flex-col md:flex-row justify-around gap-4 bg-linear-to-b from-black to-20% to-amber-50 py-8 w-full"
@@ -11,7 +11,7 @@
     <app-li-component (select)="toggle(0)"> L'initialisation du projet </app-li-component>
     <app-li-component (select)="toggle(1)"> Les premières balises indispensables </app-li-component>
     <app-li-component (select)="toggle(2)"> Pour aller plus loin </app-li-component>
-    <app-li-component (select)="toggle(2)"> Exercices</app-li-component>
+    <app-li-component (select)="toggle(3)"> Exercices</app-li-component>
   </ul>
 
   <div>
@@ -28,5 +28,25 @@
     @if (indexPage() === 3) {
       <app-html-exercices />
     }
+  </div>
+  <div
+    class="bg-linear-to-b from-green-200 to-gray-300 w-full flex flex-col md:flex-row justify-center gap-8 pb-8"
+  >
+    <button
+      type="button"
+      [disabled]="indexPage() === 0"
+      class="bg-size-[200%_200%] hover:bg-bottom-left hover:scale-105 bg-top-right bg-linear-to-bl from-amber-100 to-green-200 px-4 py-2 rounded-2xl text-2xl border-2 border-green-500 transition-all duration-500 font-bold disabled:bg-none disabled:bg-gray-700 disabled:border-gray-500 disabled:text-gray-400 disabled:cursor-not-allowed disabled:scale-100"
+      (click)="soustractIndex(indexPage())"
+    >
+      Précédent
+    </button>
+    <button
+      type="button"
+      [disabled]="indexPage() === 3"
+      class="bg-size-[200%_200%] hover:bg-bottom-left hover:scale-105 bg-top-right bg-linear-to-bl from-amber-100 to-green-200 px-4 py-2 rounded-2xl text-2xl border-2 border-green-500 transition-all duration-500 font-bold disabled:bg-none disabled:bg-gray-700 disabled:border-gray-500 disabled:text-gray-400 disabled:cursor-not-allowed disabled:scale-100"
+      (click)="addIndex(indexPage())"
+    >
+      Suivant
+    </button>
   </div>
 </div>
