@@ -16,12 +16,12 @@ export const routes: Routes = [
   },
   {
     path: 'html',
-    title: 'HTML',
-    component: HomeHtml,
-  },
-  {
-    path: 'html/cours',
-    title: 'Cours',
-    component: HtmlCours,
+    children: [
+      { path: '', component: HomeHtml },
+      {
+        path: 'cours',
+        component: HtmlCours,
+      },
+    ],
   },
 ];

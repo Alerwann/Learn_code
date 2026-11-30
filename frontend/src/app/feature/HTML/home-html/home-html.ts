@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { FlipCard } from '../../../shared/flip-card/flip-card';
+import { HomeCours } from '../../../shared/home-cours/home-cours';
 
 @Component({
-  imports: [FlipCard],
+  imports: [HomeCours],
   selector: 'app-home-html',
   styleUrl: './home-html.css',
   templateUrl: './home-html.html',
