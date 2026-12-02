@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
-import { FlipCard } from '../../../shared/flip-card/flip-card';
+import { Component, inject, signal } from '@angular/core';
 import { HomeCours } from '../../../shared/home-cours/home-cours';
+import { AccueilCoursCardService } from '../../../services/accueil-cours-card';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [HomeCours],
@@ -10,6 +11,9 @@ import { HomeCours } from '../../../shared/home-cours/home-cours';
 })
 export class HomeHtml {
   isFlipped = signal(false);
+  private readonly accueilCoursCardService = inject(AccueilCoursCardService);
+
+  data = toSignal(this.accueilCoursCardService.getCardByName('HTML'));
 
   toggle() {
     this.isFlipped.update((v) => !v);
