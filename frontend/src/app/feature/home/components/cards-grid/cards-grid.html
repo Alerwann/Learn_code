@@ -5,7 +5,7 @@
     <p class="text-white pt-12">pas de items</p>
   }
   @for (item of items(); track item.title) {
-    <a [href]="item.lien">
+    <a [routerLink]="['/lesson', item.lien]" class="block">
       <app-cardcomponent>
         <div class="w-full flex flex-col gap-4">
           <div class="flex flex-col">
@@ -20,7 +20,7 @@
 
           <p class="text-2xl text-center">{{ item.description }}</p>
         </div>
-      </app-cardcomponent></a
-    >
+      </app-cardcomponent>
+    </a>
   }
 </div>

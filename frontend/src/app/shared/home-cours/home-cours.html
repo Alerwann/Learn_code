@@ -3,32 +3,32 @@
     card-titre
     class="mb-8 pt-24 text-green-500 text-shadow-green-300 text-shadow-[0px_0px_16px] text-8xl text-center"
   >
-    <ng-content select="[sujet]" />
+    {{ data()?.nameCours }}
   </h2>
   <div class="w-full flex flex-col md:grid md:grid-cols-2 gap-4 pb-8 px-8">
     <app-flip-card>
-      <span card-face>À quoi sert <ng-content select="[sujet]" /> ?</span>
+      <span card-face>À quoi sert {{ data()?.nameCours }} ?</span>
 
       <div card-back>
-        <ng-content select="[back-why]" />
+        {{ data()?.why }}
       </div>
     </app-flip-card>
     <app-flip-card>
       <span card-face>Où trouver la documentation ?</span>
       <div card-back>
-        <ng-content select="[back-where]" />
+        {{ data()?.where }}
       </div>
     </app-flip-card>
     <app-flip-card>
       <span card-face>Comment l'apprendre ?</span>
       <div card-back>
-        <ng-content select="[back-how]" />
+        {{ data()?.how }}
       </div>
     </app-flip-card>
     <app-flip-card>
       <span card-face>Les règles indispensables</span>
       <div card-back>
-        <ng-content select="[back-rules]"></ng-content>
+        {{ data()?.rules }}
       </div>
     </app-flip-card>
   </div>
