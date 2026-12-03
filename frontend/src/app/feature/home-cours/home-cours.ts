@@ -3,7 +3,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { AccueilCoursCardService } from '../../services/accueil-cours-card';
-import { FlipCard } from '../flip-card/flip-card';
+import { FlipCard } from '../../shared/flip-card/flip-card';
 
 @Component({
   imports: [FlipCard, RouterLink],

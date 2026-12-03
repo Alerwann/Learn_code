@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { Home } from './feature/home/home';
 import { HtmlCours } from './feature/HTML/cours/html-cours/html-cours';
-import { HomeCours } from './shared/home-cours/home-cours';
+import { HomeCours } from './feature/home-cours/home-cours';
 
 export const routes: Routes = [
   {
