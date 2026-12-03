@@ -2,6 +2,7 @@
   class="bg-linear-to-b from-amber-50 to-green-200 grid grid-cols-1 gap-4 items-center p-8 md:px-15"
 >
   <h2 class="text-5xl font-bold pb-8 text-center">Les ressources pour continuer d'apprendre</h2>
+
   <app-section-cours>
     <ng-content titre>Résumé</ng-content>
     <ng-content contenu
@@ -58,9 +59,8 @@
     </ng-content>
   </app-section-cours>
   <app-section-cours>
-    <ng-content titre>Comment s'éxercer ?</ng-content>
-    <ng-content contenu
-      >Le meilleur moyen de s'éxercer c'est de faire. Voici une liste de quelques projets:
+    <ng-content titre>Idée de projet</ng-content>
+    <ng-content contenu>
       <ul class="pl-4">
         <li>Fiche pour se présenter</li>
         <li>Blog sur son apprentissage</li>

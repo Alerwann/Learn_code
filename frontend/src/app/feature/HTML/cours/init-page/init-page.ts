@@ -1,7 +1,9 @@
 import { Component, signal } from '@angular/core';
+import { CardCours } from '../../component/card-cours/card-cours';
+import { SectionCours } from '../../../../shared/section-cours/section-cours';
 
 @Component({
-  imports: [],
+  imports: [CardCours, SectionCours],
   selector: 'app-init-page',
   styleUrl: './init-page.css',
   templateUrl: './init-page.html',
