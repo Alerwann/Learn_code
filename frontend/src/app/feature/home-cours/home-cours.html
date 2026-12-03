@@ -1,0 +1,41 @@
+<div class="flex flex-col items-center pb-10">
+  <h2
+    card-titre
+    class="mb-8 pt-24 text-green-500 text-shadow-green-300 text-shadow-[0px_0px_16px] text-8xl text-center"
+  >
+    {{ data()?.nameCours }}
+  </h2>
+  <div class="w-full flex flex-col md:grid md:grid-cols-2 gap-4 pb-8 px-8">
+    <app-flip-card>
+      <span card-face>À quoi sert {{ data()?.nameCours }} ?</span>
+
+      <div card-back>
+        {{ data()?.why }}
+      </div>
+    </app-flip-card>
+    <app-flip-card>
+      <span card-face>Où trouver la documentation ?</span>
+      <div card-back>
+        {{ data()?.where }}
+      </div>
+    </app-flip-card>
+    <app-flip-card>
+      <span card-face>Comment l'apprendre ?</span>
+      <div card-back>
+        {{ data()?.how }}
+      </div>
+    </app-flip-card>
+    <app-flip-card>
+      <span card-face>Les règles indispensables</span>
+      <div card-back>
+        {{ data()?.rules }}
+      </div>
+    </app-flip-card>
+  </div>
+  <a
+    [routerLink]="['./cours']"
+    class="bg-size-[200%_200%] hover:bg-bottom-left hover:scale-105 bg-top-right bg-linear-to-bl from-amber-100 to-green-200 px-4 py-2 rounded-2xl text-2xl border-2 border-green-500 transition-all duration-500 font-bold"
+  >
+    Prêt pour apprendre les bases?
+  </a>
+</div>
