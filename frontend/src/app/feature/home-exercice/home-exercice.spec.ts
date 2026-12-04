@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { HtmlExercices } from './html-exercices';
+import { HomeExercice } from './home-exercice';
 
-describe('HtmlExercices', () => {
-  let component: HtmlExercices;
-  let fixture: ComponentFixture<HtmlExercices>;
+describe('HomeExercice', () => {
+  let component: HomeExercice;
+  let fixture: ComponentFixture<HomeExercice>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HtmlExercices],
+      imports: [HomeExercice],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(HtmlExercices);
+    fixture = TestBed.createComponent(HomeExercice);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -2,11 +2,11 @@ import { Component, signal } from '@angular/core';
 import { LiComponent } from '../../../../shared/li-component/li-component';
 import { InitPage } from '../init-page/init-page';
 import { FirstBalisePage } from '../first-balise-page/first-balise-page';
-import { HtmlExercices } from '../../exercices/html-exercices/html-exercices';
 import { MoreHtml } from '../more-html/more-html';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [LiComponent, InitPage, FirstBalisePage, HtmlExercices, MoreHtml],
+  imports: [LiComponent, InitPage, FirstBalisePage, MoreHtml, RouterLink],
   selector: 'app-html-cours',
   styleUrl: './html-cours.css',
   templateUrl: './html-cours.html',

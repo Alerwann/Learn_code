@@ -3,6 +3,9 @@ import { Home } from './feature/home/home';
 import { HtmlCours } from './feature/HTML/cours/html-cours/html-cours';
 import { HomeCours } from './feature/home-cours/home-cours';
 import { Accueil } from './feature/cours/accueil/accueil';
+import { HomeExercice } from './feature/home-exercice/home-exercice';
+import { Qcm } from './feature/HTML/exercices/qcm/qcm';
+import { SearchError } from './feature/HTML/exercices/searcherror/searcherror';
 
 export const routes: Routes = [
   {
@@ -20,9 +23,21 @@ export const routes: Routes = [
     path: 'lesson/:nameCours',
     component: HomeCours,
   },
+  {
+    path: 'exercices/:nameExo',
+    component: HomeExercice,
+  },
 
   {
     path: 'lesson/html/cours',
     component: HtmlCours,
+  },
+  {
+    path: 'exercices/html/qcm',
+    component: Qcm,
+  },
+  {
+    path: 'exercices/html/error',
+    component: SearchError,
   },
 ];
