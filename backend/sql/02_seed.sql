@@ -1,21 +1,5 @@
 SET NAMES utf8mb4;
 
-INSERT INTO role(role_nom) VALUES
-('admin'),
-('utilisateur');
-
-INSERT INTO utilisateur (email, password, pseudo, is_actif, role_id) VALUES
-('admin1@admin.com','$2y$10$abcdefghijklmnopqrstuvABCDEFGHIJKLMNOPQRSTUV0123456789xyz','admin',1,1 ),
-('utilisateur@utilisateur.com','$2y$10$abcdefghijklmnopqrstuvABCDEFGHIJKLMNOPQRSTUV0123456789xyz','user',1,2);
-
-
-INSERT INTO user_quiz_results(quiz_id,quizz_note,utilisateur_id) VALUES
-(1,5,2),
-(2,0,2);
-
-INSERT INTO user_cours_suivi(cours_id,progression,utilisateur_id) VALUES
-(1,0.80,2),
-(2,0.25,2);
 
 INSERT INTO balise_info(balise_type,balise_name,balise_exemple,balise_explication) VALUES
 ('Entête de la page','header','<header>Contenu</header>', 'Partie du haut de la page qui contient souvent un logo un titre et la navigation'),
@@ -33,7 +17,7 @@ INSERT INTO balise_info(balise_type,balise_name,balise_exemple,balise_explicatio
   '<article>
         <h?>Titre de l''article</h?>
         <section>Contenu</section>
-   </article>',
+  </article>',
   'L''article contient obligatoirement un titre et un enfant(contenu)'),
   ('Contenaire général','div','<div>Contenu</div>','Contenaire général à utiliser uniquement pour la mise en page'),
   ('Image','img','<img src="asset/img.webp" alt="description de l''image"/>','Pour afficher l''image, il faut 2 attributs : src qui est le chemin vers la source de l''image et alt, pour alternatif, qui est le text qui remplace l''image si elle ne s''affiche pas et sert pour les lecteur d''écran pour les personnes malveillantes'),
@@ -43,3 +27,18 @@ INSERT INTO all_definition(def_name,def_description,def_category) VALUES
 ('BALISES','Nom donné pour définir un élément de la page. Chaque nom de balise est entouré de < et >. Les balises sont obligatoirement ouvertes et fermées.','html'),
 ('BALISES AUTO-FERMANTES',' Certaines balises ont la particularités de se fermer automatiquement. Elles sont appelé élements vide(void element en Anglais). Elles n''ont pas besoin de balise de fermeture et, même si votre IDE l''ajoute, un / n''est pas nécessaire pour la fermer.','html'),
 ('ATTRIBUT', "Élement que l'on peut ajouter pour préciser le comportement, l'apparence ou la fonctionnalité. Il doit être inscrit dans une balise ouvrante.",'html');
+
+
+INSERT INTO subject_learn(subject_name,subject_theme) VALUES
+('HTML','Frontend'), 
+('CSS','Frontend'),
+('JavaScript', 'Frontend et Backend'),
+('Git/GitHub', 'Setup'),
+('Terminal','CLI'),
+('Docker','Setup');
+
+INSERT INTO search_error_exo(search_error_question,search_error_response,search_error_img,subject_id) VALUES
+('À quelle ligne se trouve l''erreur ?',16, 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_1.webp',1 ),
+('À quelle ligne se trouve l''erreur ?', 23,'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_2.webp',1),
+('Combien d''erreur il y a ?', 3, 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_3.webp',1 ),
+('À quelle ligne se trouve l''erreur ?', 8,'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_4.webp',1);

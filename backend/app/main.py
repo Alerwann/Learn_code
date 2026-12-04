@@ -1,6 +1,12 @@
 from contextlib import asynccontextmanager
 
-from app.api.routes import accueil_cards, accueil_cours_card, balise_info, definition
+from app.api.routes import (
+    accueil_cards,
+    accueil_cours_card,
+    balise_info,
+    definition,
+    search_error,
+)
 from app.core.config import settings
 from app.db.mongo import get_mongo, get_mongo_client
 from app.db.mysql import get_db
@@ -41,6 +47,7 @@ app.include_router(accueil_cards.router)
 app.include_router(accueil_cours_card.router)
 app.include_router(balise_info.router)
 app.include_router(definition.router)
+app.include_router(search_error.router)
 
 
 @app.get("/health", status_code=status.HTTP_200_OK)
