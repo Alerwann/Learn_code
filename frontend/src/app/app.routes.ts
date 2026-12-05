@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { Home } from './feature/home/home';
 import { HtmlCours } from './feature/HTML/cours/html-cours/html-cours';
 import { HomeCours } from './feature/home-cours/home-cours';
-import { Accueil } from './feature/cours/accueil/accueil';
+import { Accueil } from './feature/list-cours/accueil/accueil';
 import { HomeExercice } from './feature/home-exercice/home-exercice';
 import { Qcm } from './feature/HTML/exercices/qcm/qcm';
 import { SearchError } from './feature/HTML/exercices/searcherror/searcherror';
@@ -37,7 +37,7 @@ export const routes: Routes = [
     component: Qcm,
   },
   {
-    path: 'exercices/html/error',
+    path: 'exercices/html/searcherror',
     component: SearchError,
   },
 ];

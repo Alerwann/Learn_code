@@ -8,14 +8,14 @@ class SqlSearchErrorRepo:
         self._conn = conn
 
     def _to_out(self, row: dict[str, Any]) -> SearchErrorOut:
-        return searchErrorIn.model_validate(row)
+        return SearchErrorOut.model_validate(row)
 
     def create(self, data: searchErrorIn) -> SearchErrorOut:
         sql = """
             INSERT INTO search_error_exo (
-                search_error_question
-                search_error_response
-                search_error_img
+                search_error_question,
+                search_error_response,
+                search_error_img,
                 subject_id
             )
             VALUES (%s, %s, %s, %s)
@@ -42,16 +42,16 @@ class SqlSearchErrorRepo:
 
         sql = """
                 SELECT  
-                    search_error_id    
-                    search_error_question
-                    search_error_response
-                    search_error_img
+                    search_error_id,  
+                    search_error_question,
+                    search_error_response,
+                    search_error_img,
                     subject_id 
                 FROM search_error_exo
                 WHERE search_error_id=%s 
             """
         with self._conn.cursor() as cur:
-            cur.execute(sql, (search_error_id))
+            cur.execute(sql, (search_error_id,))
             rows = cur.fetchall()
         return [self._to_out(row) for row in rows]
 
@@ -60,16 +60,16 @@ class SqlSearchErrorRepo:
 
         sql = """
             SELECT  
-                search_error_id    
-                search_error_question
-                search_error_response
-                search_error_img
+                search_error_id,    
+                search_error_question,
+                search_error_response,
+                search_error_img,
                 subject_id 
             FROM search_error_exo
             WHERE subject_id=%s 
         """
         with self._conn.cursor() as cur:
-            cur.execute(sql, (subject_id))
+            cur.execute(sql, (subject_id,))
             rows = cur.fetchall()
         return [self._to_out(row) for row in rows]
 
@@ -77,9 +77,9 @@ class SqlSearchErrorRepo:
             sql = """
                 UPDATE search_error_exo
                 SET
-                    search_error_question
-                    search_error_response
-                    search_error_img
+                    search_error_question,
+                    search_error_response,
+                    search_error_img,
                     subject_id
                 WHERE search_error_id = %s
             """

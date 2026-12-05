@@ -1,1 +1,5 @@
-<p>error works!</p>
+@for (item of items(); track item.search_error_id) {
+  <p class="text-white">
+    {{ item.search_error_question }}
+  </p>
+}
