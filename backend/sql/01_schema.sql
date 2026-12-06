@@ -23,6 +23,7 @@ CREATE TABLE search_error_exo(
     search_error_id INT AUTO_INCREMENT PRIMARY KEY,
     search_error_question VARCHAR(255) NOT NULL,
     search_error_response INT NOT NULL,
+    search_error_explication TEXT NOT NULL,
     search_error_img VARCHAR(512),
     subject_id INT NOT NULL,
     CONSTRAINT fk_search_subject FOREIGN KEY (subject_id) REFERENCES subject_learn(subject_id)

@@ -14,6 +14,7 @@ class SearchErrorService:
         cleaned = searchErrorIn(
             search_error_question=data.search_error_question.strip(),
             search_error_response=data.search_error_response,
+            search_error_explication=data.search_error_explication.strip(),
             search_error_img=data.search_error_img.strip(),
             subject_id=data.subject_id,
         )
@@ -47,6 +48,7 @@ class SearchErrorService:
             search_error_id=data.search_error_id,
             search_error_question=data.search_error_question.strip(),
             search_error_response=data.search_error_response,
+            search_error_explication=data.search_error_explication.strip(),
             search_error_img=data.search_error_img.strip(),
             subject_id=data.subject_id,
         )
@@ -55,6 +57,7 @@ class SearchErrorService:
             cleaned.search_error_id < 0
             or not cleaned.search_error_question
             or not cleaned.search_error_response
+            or not cleaned.search_error_explication
             or not cleaned.search_error_img
             or not cleaned.subject_id
         ):

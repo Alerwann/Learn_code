@@ -37,8 +37,8 @@ INSERT INTO subject_learn(subject_name,subject_theme) VALUES
 ('Terminal','CLI'),
 ('Docker','Setup');
 
-INSERT INTO search_error_exo(search_error_question,search_error_response,search_error_img,subject_id) VALUES
-('À quelle ligne se trouve l''erreur ?',16, 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_1.webp',1 ),
-('À quelle ligne se trouve l''erreur ?', 23,'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_2.webp',1),
-('Combien d''erreur il y a ?', 3, 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_3.webp',1 ),
-('À quelle ligne se trouve l''erreur ?', 8,'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_4.webp',1);
+INSERT INTO search_error_exo(search_error_question,search_error_response,search_error_explication, search_error_img,subject_id) VALUES
+('À quelle ligne se trouve l''erreur ?',16,'Toutes les balises doivent être ouvertes et fermées. Hors, la div de la ligne 16 n''a pas de balise fermante', 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_1.webp',1 ),
+('Combien il y a d''erreur ?', 2,'Il y a 2 erreurs, La balise DOCTYPE et le header. DOCTYPE est l''exception qui confirme la règle, elle ne se ferme pas. La balise <header> est hors du body','https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_2.webp',1),
+('À partir de quelle ligne il y a des erreurs ?', 19,'Il manque le / dans la balise de fermeture de <a> pour les 2 liens.', 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_3.webp',1 ),
+('À quelle ligne se trouve l''erreur ?', 8,'La balise titre dans le head devrait être <title>','https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_4.webp',1);

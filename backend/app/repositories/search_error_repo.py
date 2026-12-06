@@ -15,6 +15,7 @@ class SqlSearchErrorRepo:
             INSERT INTO search_error_exo (
                 search_error_question,
                 search_error_response,
+                search_error_explication,
                 search_error_img,
                 subject_id
             )
@@ -23,6 +24,7 @@ class SqlSearchErrorRepo:
         params = (
             data.search_error_question,
             data.search_error_response,
+            data.search_error_explication,
             data.search_error_img,
             data.subject_id,
         )
@@ -45,6 +47,7 @@ class SqlSearchErrorRepo:
                     search_error_id,  
                     search_error_question,
                     search_error_response,
+                    search_error_explication,
                     search_error_img,
                     subject_id 
                 FROM search_error_exo
@@ -63,6 +66,7 @@ class SqlSearchErrorRepo:
                 search_error_id,    
                 search_error_question,
                 search_error_response,
+                search_error_explication,
                 search_error_img,
                 subject_id 
             FROM search_error_exo
@@ -79,6 +83,7 @@ class SqlSearchErrorRepo:
                 SET
                     search_error_question,
                     search_error_response,
+                    search_error_explication,
                     search_error_img,
                     subject_id
                 WHERE search_error_id = %s
@@ -86,6 +91,7 @@ class SqlSearchErrorRepo:
             params = (
                 data.search_error_question,
                 data.search_error_response,
+                data.search_error_explication,
                 data.search_error_img,
                 data.subject_id,
             )
