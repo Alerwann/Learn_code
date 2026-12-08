@@ -17,7 +17,7 @@ def get_cards(mongo_db: Database = Depends(get_mongo)) -> list[QcmOut]:  # noqa:
     return list_qcm(mongo_db)
 
 
-@router.get("/subject/{subject_name}", response_model=QcmOut)
+@router.get("/subject/{subject_name}", response_model=list[QcmOut])
 def get_card_by_name(
     subject_name: str,
     mongo_db: Database = Depends(get_mongo),  # noqa: B008

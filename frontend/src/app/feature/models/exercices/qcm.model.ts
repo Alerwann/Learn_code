@@ -1,15 +1,12 @@
-export interface QcmIn {
-  qcm_question: string;
-  qcm_responses: Array<string>;
-  qcm_answer: number;
-  student_answer?: number;
+export interface QcmAnswer {
+  answer: string;
+  is_correct: boolean;
 }
 
-export interface QcmOut {
-  qcm_id: number;
+export interface Qcm {
+  qcm_num_question: string;
   qcm_question: string;
-  qcm_responses: Array<string>;
-  qcm_answer: number;
+  qcm_answer: Array<QcmAnswer>;
+  subject_name: string;
   student_answer?: number;
-  subject_id?: number;
 }

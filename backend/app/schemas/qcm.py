@@ -22,4 +22,4 @@ class QcmIn(BaseModel):
 class QcmOut(QcmIn):
     model_config = ConfigDict(from_attributes=True)
 
-    qcm_id: int
+    id: str

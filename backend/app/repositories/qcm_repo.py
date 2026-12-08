@@ -19,10 +19,10 @@ def list_qcm(db: Database) -> list[QcmOut]:
     return [_serialize_qcm(doc) for doc in cursor]
 
 
-def get_accueil_qcm_by_subject_name(db: Database, subject_name: str) -> QcmOut | None:
+def get_accueil_qcm_by_subject_name(db: Database, subject_name: str) -> list[QcmOut]:
     name = subject_name.lower()
-    doc = db["qcm"].find_one({"subject_name": name})
-    return _serialize_qcm(doc) if doc else None
+    cursor = db["qcm"].find({"subject_name": name})
+    return [_serialize_qcm(doc) for doc in cursor]
 
 
 def create_qcm(db: Database, payload: QcmIn) -> QcmOut:
