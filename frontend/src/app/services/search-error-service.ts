@@ -1,6 +1,6 @@
-import type { SearchErrorIn, SearchErrorOut } from '../feature/models/html/search-error.model';
+import type { SearchErrorIn, SearchErrorOut } from '../feature/models/exercices/search-error.model';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, Service, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 @Injectable({

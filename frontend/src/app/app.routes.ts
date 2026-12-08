@@ -4,8 +4,9 @@ import { HtmlCours } from './feature/HTML/cours/html-cours/html-cours';
 import { HomeCours } from './feature/home-cours/home-cours';
 import { Accueil } from './feature/list-cours/accueil/accueil';
 import { HomeExercice } from './feature/exercices/home-exercice/home-exercice';
-import { Qcm } from './feature/HTML/exercices/qcm/qcm';
+
 import { SearchError } from './feature/exercices/searcherror/searcherror';
+import { Qcm } from './feature/exercices/qcm/qcm';
 
 export const routes: Routes = [
   {
@@ -31,13 +32,13 @@ export const routes: Routes = [
     path: 'exercices/searcherror/:nameSubject',
     component: SearchError,
   },
+  {
+    path: 'exercices/qcm/:nameSubject',
+    component: Qcm,
+  },
 
   {
     path: 'lesson/html/cours',
     component: HtmlCours,
-  },
-  {
-    path: 'exercices/html/qcm',
-    component: Qcm,
   },
 ];
