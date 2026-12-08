@@ -5,8 +5,8 @@ from app.api.routes import (
     accueil_cours_card,
     balise_info,
     definition,
-    search_error,
     qcm,
+    search_error,
 )
 from app.core.config import settings
 from app.db.mongo import get_mongo, get_mongo_client
