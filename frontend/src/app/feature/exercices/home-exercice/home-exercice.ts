@@ -1,5 +1,4 @@
 import { Component, input } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 
 @Component({

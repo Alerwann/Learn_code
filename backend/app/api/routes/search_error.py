@@ -24,13 +24,13 @@ def get_search_error_service(db: Connection = Depends(get_db)) -> SearchErrorSer
 #     return service.getAllDef()
 
 
-@router.get("/subject/{subject_id}", response_model=list[SearchErrorOut])
+@router.get("/subject/{subject_name}", response_model=list[SearchErrorOut])
 def getDefByCategory(
-    subject_id: int,
+    subject_name: str,
     service: SearchErrorService = Depends(get_search_error_service),  # noqa: B008
 ) -> SearchErrorOut:
     try:
-        return service.getBySubject(subject_id)
+        return service.getBySubject(subject_name)
     except ValueError as exc:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)

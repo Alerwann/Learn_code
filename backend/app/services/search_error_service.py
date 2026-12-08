@@ -27,8 +27,8 @@ class SearchErrorService:
             raise ValueError(" Aucun champs ne peut être vides")
         return self._repository.create(cleaned)
 
-    def getBySubject(self, subject_id: int) -> list[SearchErrorOut]:
-        exos = self._repository.get_by_subject(subject_id)
+    def getBySubject(self, subject_name: str) -> list[SearchErrorOut]:
+        exos = self._repository.get_by_subject(subject_name)
         if not exos:
             raise SearchErrorNotFoundError("Aucun recherche lerreur pour ce sujet")
         return exos
@@ -50,7 +50,7 @@ class SearchErrorService:
             search_error_response=data.search_error_response,
             search_error_explication=data.search_error_explication.strip(),
             search_error_img=data.search_error_img.strip(),
-            subject_id=data.subject_id,
+            subject_name=data.subject_name,
         )
 
         if (
@@ -59,12 +59,12 @@ class SearchErrorService:
             or not cleaned.search_error_response
             or not cleaned.search_error_explication
             or not cleaned.search_error_img
-            or not cleaned.subject_id
+            or not cleaned.subject_name
         ):
             raise ValueError("Données incomplètes")
         update = self._repository.updateCategory(cleaned)
         if update is None:
-            raise ValueError(f"Definition {cleaned.def_id} n'existe pas")
+            raise ValueError(f"L'exercie {cleaned.def_name} n'existe pas")
         return update
 
     def deleteSearchExo(self, search_error_id: int) -> None:
@@ -72,4 +72,4 @@ class SearchErrorService:
             raise ValueError("L'id doit être positif")
         deleted = self._repository.delete(search_error_id)
         if not deleted:
-            raise ValueError(f"Definition {search_error_id} n'existe pas")
+            raise ValueError(f"L'exercice {search_error_id} n'existe pas")

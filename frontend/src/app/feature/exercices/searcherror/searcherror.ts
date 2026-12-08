@@ -1,7 +1,8 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { SearchErrorService } from '../../../../services/search-error-service';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { SearchErrorService } from '../../../services/search-error-service';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { NgForm, FormsModule } from '@angular/forms';
+import { switchMap } from 'rxjs';
 
 @Component({
   imports: [FormsModule],
@@ -10,10 +11,16 @@ import { NgForm, FormsModule } from '@angular/forms';
   templateUrl: './searcherror.html',
 })
 export class SearchError {
+  readonly nameSubject = input.required<string>();
+
   private readonly searchErrorService = inject(SearchErrorService);
 
-  items = toSignal(this.searchErrorService.getBySubject(1), { initialValue: [] });
-
+  items = toSignal(
+    toObservable(this.nameSubject).pipe(
+      switchMap((nameSubject) => this.searchErrorService.getBySubject(nameSubject)),
+    ),
+    { initialValue: [] },
+  );
   index = signal(0);
 
   currentItem = computed(() => this.items()[this.index()] ?? null);

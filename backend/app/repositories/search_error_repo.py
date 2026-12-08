@@ -17,7 +17,7 @@ class SqlSearchErrorRepo:
                 search_error_response,
                 search_error_explication,
                 search_error_img,
-                subject_id
+                subject_name
             )
             VALUES (%s, %s, %s, %s)
         """
@@ -26,7 +26,7 @@ class SqlSearchErrorRepo:
             data.search_error_response,
             data.search_error_explication,
             data.search_error_img,
-            data.subject_id,
+            data.subject_name,
         )
         with self._conn.cursor() as cur:
             cur.execute(sql, params)
@@ -49,7 +49,7 @@ class SqlSearchErrorRepo:
                     search_error_response,
                     search_error_explication,
                     search_error_img,
-                    subject_id 
+                    subject_name
                 FROM search_error_exo
                 WHERE search_error_id=%s 
             """
@@ -58,7 +58,7 @@ class SqlSearchErrorRepo:
             rows = cur.fetchall()
         return [self._to_out(row) for row in rows]
 
-    def get_by_subject(self, subject_id: int):
+    def get_by_subject(self, subject_name: str):
         """Renvoie la liste des exos de recherche d'erreur par sujet"""
 
         sql = """
@@ -68,12 +68,12 @@ class SqlSearchErrorRepo:
                 search_error_response,
                 search_error_explication,
                 search_error_img,
-                subject_id 
+                subject_name 
             FROM search_error_exo
-            WHERE subject_id=%s 
+            WHERE subject_name=%s 
         """
         with self._conn.cursor() as cur:
-            cur.execute(sql, (subject_id,))
+            cur.execute(sql, (subject_name,))
             rows = cur.fetchall()
         return [self._to_out(row) for row in rows]
 
@@ -85,7 +85,7 @@ class SqlSearchErrorRepo:
                     search_error_response,
                     search_error_explication,
                     search_error_img,
-                    subject_id
+                    subject_name
                 WHERE search_error_id = %s
             """
             params = (
@@ -93,7 +93,7 @@ class SqlSearchErrorRepo:
                 data.search_error_response,
                 data.search_error_explication,
                 data.search_error_img,
-                data.subject_id,
+                data.subject_name,
             )
 
             with self._conn.cursor() as cur:

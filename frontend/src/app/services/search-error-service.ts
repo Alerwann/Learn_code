@@ -18,8 +18,8 @@ export class SearchErrorService {
     return this.http.get<SearchErrorOut>(`${this.apiUrl}/${search_error_id}`);
   }
 
-  getBySubject(subject_id: number): Observable<SearchErrorOut[]> {
-    return this.http.get<SearchErrorOut[]>(`${this.apiUrl}/subject/${subject_id}`);
+  getBySubject(subject_name: string): Observable<SearchErrorOut[]> {
+    return this.http.get<SearchErrorOut[]>(`${this.apiUrl}/subject/${subject_name}`);
   }
 
   deleteSearchError(search_error_id: number): Observable<void> {

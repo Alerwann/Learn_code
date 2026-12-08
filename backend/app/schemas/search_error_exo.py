@@ -6,7 +6,7 @@ class searchErrorIn(BaseModel):
     search_error_response: int
     search_error_explication: str
     search_error_img: str
-    subject_id: int
+    subject_name: str
 
 
 class SearchErrorOut(searchErrorIn):

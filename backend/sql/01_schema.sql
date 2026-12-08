@@ -15,8 +15,9 @@ CREATE TABLE all_definition(
 
 CREATE TABLE subject_learn(
     subject_id INT AUTO_INCREMENT PRIMARY KEY,
-    subject_name VARCHAR(100) NOT NULL,
-    subject_theme VARCHAR(100) NOT NULL
+    subject_name VARCHAR(100) NOT NULL UNIQUE,
+    subject_theme VARCHAR(100) NOT NULL,
+    INDEX idx_subject_name (subject_name)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE search_error_exo(
@@ -25,6 +26,6 @@ CREATE TABLE search_error_exo(
     search_error_response INT NOT NULL,
     search_error_explication TEXT NOT NULL,
     search_error_img VARCHAR(512),
-    subject_id INT NOT NULL,
-    CONSTRAINT fk_search_subject FOREIGN KEY (subject_id) REFERENCES subject_learn(subject_id)
+    subject_name VARCHAR(255) NOT NULL,
+    CONSTRAINT fk_search_subject FOREIGN KEY (subject_name) REFERENCES subject_learn(subject_name)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

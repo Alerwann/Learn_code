@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { CardCours } from '../../component/card-cours/card-cours';
+import { CardCours } from '../../../../shared/card-cours/card-cours';
 import { SectionCours } from '../../../../shared/section-cours/section-cours';
 
 @Component({
