@@ -6,6 +6,7 @@ from app.api.routes import (
     balise_info,
     definition,
     search_error,
+    qcm,
 )
 from app.core.config import settings
 from app.db.mongo import get_mongo, get_mongo_client
@@ -48,6 +49,7 @@ app.include_router(accueil_cours_card.router)
 app.include_router(balise_info.router)
 app.include_router(definition.router)
 app.include_router(search_error.router)
+app.include_router(qcm.router)
 
 
 @app.get("/health", status_code=status.HTTP_200_OK)
