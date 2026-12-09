@@ -1,0 +1,79 @@
+<div
+  class="bg-linear-to-b from-amber-50 to-green-200 grid grid-cols-1 gap-4 items-center p-8 md:px-15 text-center"
+>
+  <h2 class="text-5xl font-bold pb-8">Comment créer un fichier CSS et le lier à HTML</h2>
+
+  <app-section-cours>
+    <ng-content titre>Le fichier CSS</ng-content>
+    <ng-content contenu>
+      <p>
+        Les fichiers CSS seront en .css . Ils doivent être dans un dossier séparé des pages html.
+        Par convention on crée un dossier asset (dossier regroupant souvent les images et les
+        fichiers de style utilisés) et un sous dossier CSS.
+      </p>
+      <p>
+        Il est important que vos dossiers soient organiser proprement pour vous y retrouver
+        rapidement et qu'il soit lisible pour les autres personnes de votre équipe.
+      </p></ng-content
+    >
+  </app-section-cours>
+
+  <app-section-cours>
+    <ng-content titre>Organisation de la création des styles</ng-content>
+    <ng-content contenu>
+      <p>
+        Votre site va avoir plusieurs pages html et toutes n'auont pas besoin des mêmes styles mais
+        il y aura des styles que toutes utiliseront.
+      </p>
+      <p>
+        Il faudra donc une page index.css pour les styles globaux que vous importerez dans toutes
+        vos pages HTML et après cous créerez des fichiers nompage.css que vous importerez dans la
+        page concernée.
+      </p></ng-content
+    >
+  </app-section-cours>
+
+  <app-section-cours>
+    <ng-content titre>Import de la page CSS</ng-content>
+    <ng-content contenu>
+      <div class="flex flex-col md:flex-row gap-8">
+        <div class="flex-1">
+          <h4 class="text-2xl text-center pb-8 font-bold">Exemple du code</h4>
+          <img
+            src="images/css/lien-html-css.webp"
+            alt="image montrant les code pour importer le fichier dans l'html en utilisant la balise link et avec l'attribut rel='stylesheet' et l'attribut href='asset/css/style.css'"
+            (click)="toggleZoom()"
+            class="cursor-zoom-in"
+          />
+          @if (aggrandi()) {
+            <div
+              (click)="toggleZoom()"
+              class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-6 cursor-zoom-out"
+            >
+              <img
+                src="images/html/init-html.webp"
+                alt="image montrant les code de l'initialisation agrandie"
+                class="max-w-[90vw] max-h-[90vh] object-contain rounded-lg shadow-2xl"
+              />
+            </div>
+          }
+        </div>
+        <div class="flex-1">
+          <h4 class="text-2xl text-center pb-8 font-bold">Explication des lignes</h4>
+          <div class="flex flex-col gap-4">
+            <p>
+              La balise link s'intègre après l'ensemble des balises meta et avant la balise title.
+              Si vous avez plusieurs fichiers à importer il suffit de les inscrire les balises link
+              les unes après les autres.
+            </p>
+
+            <p>L'attribut rel permet de définir quel type de lien c'est.</p>
+
+            <p>L'attribut href permet d'indiquer l'addresse du document css.</p>
+            <p>Ensuite le reste de la page HTML ne change pas.</p>
+          </div>
+        </div>
+      </div>
+    </ng-content>
+  </app-section-cours>
+</div>

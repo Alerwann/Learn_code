@@ -1,0 +1,88 @@
+<div
+  class="bg-linear-to-b from-amber-50 to-green-200 grid grid-cols-1 gap-4 items-center p-8 md:px-15 text-center"
+>
+  <h2 class="text-5xl font-bold pb-8">La première page CSS</h2>
+
+  <app-section-cours>
+    <ng-content titre>Comment CSS repère ce qu'il faut styliser</ng-content>
+    <ng-content contenu>
+      <p>
+        Précédement nous avons vu l'import du fichier CSS dans l'HTML. Maintenant qu'il sait de
+        quelle page il est responsable du style il faut qu'il sache quelle balise il doit modifier.
+      </p>
+      <p>
+        Une balise peut être repéré par différents moyens, les sélecteurs. Les voici classés du plus
+        large au plus précis.
+      </p>
+      <table class="text-center table-fixed border-2 border-gray-300">
+        <colgroup>
+          <col class="w-[25%]" />
+          <col class="w-[50%]" />
+          <col class="w-[25%]" />
+        </colgroup>
+        <thead>
+          <tr class="divide-x-2 divide-gray-300 border-b-2 border-gray-300">
+            <th class="p-8">Moyen de pointer</th>
+            <th>Exemple</th>
+            <th>Notation dans CSS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="divide-x-2 divide-gray-300 border-b-2 border-gray-300">
+            <th class="p-4">Sélecteur universel</th>
+            <td>Tous les éléments de la pages seront impactés</td>
+            <td>*:</td>
+          </tr>
+          <tr class="divide-x-2 divide-gray-300 border-b-2 border-gray-300">
+            <th class="p-4">Le nom de la balise (exemple : p)</th>
+            <td><code>&lt;p&gt;Paragraphe à modifier&lt;/p&gt;</code></td>
+            <td>p:</td>
+          </tr>
+          <tr class="divide-x-2 divide-gray-300 border-b-2 border-gray-300">
+            <th class="p-4">Créer une classe dans la balise</th>
+            <td><code>&lt;p classe="modif_class"&gt;Paragraphe &lt;/p&gt;</code></td>
+            <td>.modif_class:</td>
+          </tr>
+          <tr class="divide-x-2 divide-gray-300 border-b-2 border-gray-300">
+            <th class="p-4">Par l'ID</th>
+            <td><code>&lt;p id="id_UNIQUE"&gt;Paragraphe&lt;/p&gt;</code></td>
+            <td>#id_UNIQUE:</td>
+          </tr>
+        </tbody>
+      </table>
+    </ng-content>
+  </app-section-cours>
+  <app-section-cours>
+    <ng-content titre>Le code CSS en lui même</ng-content>
+    <ng-content contenu>
+      <p>Le fichier css va être une suite d'instructions structurées toutes de la même façon.</p>
+      <p>Tout d'abord le nom du sélecteur comme vu dans le tableau précént.</p>
+      <p>
+        Ensuite entre incolades il y aura le nom de l'éléments modifié suivi de comment on les
+        modifies en terminant par un ;. Par exemple je veux que mon texte des paragraphe aient une
+        taille de 12px.
+      </p>
+      <code class="flex flex-col"
+        ><p>p:&#123;</p>
+        <p class="pl-4">font-size:12px;</p>
+        <p class="pl-4">&#125;</p>
+      </code>
+    </ng-content>
+  </app-section-cours>
+  <app-section-cours>
+    <ng-content titre>Quel style peut faire le CSS</ng-content>
+    <ng-content contenu>
+      <p>Tout ce qui concerne la mise en page est géré par le css.</p>
+      <p>
+        Que ce soit la disposition, la police, le fond, l'apparence des images ou même des
+        animations au survole, au click...
+      </p>
+      <p>
+        L'ensemble des parmaètre à appliquer serait trop long à lister et à connaitre parcoeur.
+        Certains seront utilisés régulièrements et donc vous les maitriserez vite. D'autres seront
+        plus rare et une recherche dans MDN ou via votre ia préféré vous permettra de mettre en
+        place le style voulu.
+      </p>
+    </ng-content>
+  </app-section-cours>
+</div>
