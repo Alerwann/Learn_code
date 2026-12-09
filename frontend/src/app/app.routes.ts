@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { Home } from './feature/home/home';
-import { HtmlCours } from './feature/HTML/cours/html-cours/html-cours';
+import { HtmlCours } from './feature/HTML/html-cours/html-cours';
 import { HomeCours } from './feature/home-cours/home-cours';
 import { Accueil } from './feature/list-cours/accueil/accueil';
 import { HomeExercice } from './feature/exercices/home-exercice/home-exercice';

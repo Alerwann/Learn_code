@@ -1,5 +1,5 @@
 import { Component, output, input } from '@angular/core';
-import { EventEmitter } from '@angular/core';
+
 @Component({
   imports: [],
   selector: 'app-li-component',

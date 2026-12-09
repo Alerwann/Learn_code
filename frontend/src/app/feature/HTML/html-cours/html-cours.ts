@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { LiComponent } from '../../../../shared/li-component/li-component';
+import { LiComponent } from '../../../shared/li-component/li-component';
 import { InitPage } from '../init-page/init-page';
 import { FirstBalisePage } from '../first-balise-page/first-balise-page';
 import { MoreHtml } from '../more-html/more-html';

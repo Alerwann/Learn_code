@@ -1,9 +1,9 @@
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { SectionCours } from '../../../../shared/section-cours/section-cours';
-import { BaliseInfoService } from '../../../../services/balise_data';
+import { SectionCours } from '../../../shared/section-cours/section-cours';
+import { BaliseInfoService } from '../../../services/balise_data';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { DefinitionService } from '../../../../services/definition_service';
-import { BaliseInfoOut } from '../../../models/html/balise-info.model';
+import { DefinitionService } from '../../../services/definition_service';
+import { BaliseInfoOut } from '../../models/html/balise-info.model';
 
 @Component({
   imports: [SectionCours],
