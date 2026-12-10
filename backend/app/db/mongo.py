@@ -10,6 +10,10 @@ def build_mongo_uri() -> str:
     """Construit l'URI MongoDB en encodant correctement identifiants et mot de passe."""
     username = quote_plus(settings.MONGO_INITDB_ROOT_USERNAME)
     password = quote_plus(settings.MONGO_INITDB_ROOT_PASSWORD)
+
+    if settings.MONGO_URI:
+        return settings.MONGO_URI
+
     return (
         f"mongodb://{username}:{password}"
         f"@{settings.MONGO_HOST}:{settings.MONGO_PORT}/"
