@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { from, map, Observable } from 'rxjs';
 import { AccueilCourdCard } from '../feature/models/html/accueil-cours-card.model';
+import api from './api';
 
 @Injectable({
   providedIn: 'root',
@@ -11,14 +12,20 @@ export class AccueilCoursCardService {
   private readonly apiUrl = 'http://localhost:8000/accueil-cours-cards';
 
   getCards(): Observable<AccueilCourdCard[]> {
-    return this.http.get<AccueilCourdCard[]>(this.apiUrl);
+    return from(api.get<AccueilCourdCard[]>('accueil-cours-cards')).pipe(
+      map((response) => response.data),
+    );
   }
 
   getCardById(id: string): Observable<AccueilCourdCard> {
-    return this.http.get<AccueilCourdCard>(`${this.apiUrl}/${id}`);
+    return from(api.get<AccueilCourdCard>(`accueil-cours-cards/${id}`)).pipe(
+      map((response) => response.data),
+    );
   }
 
   getCardByName(nameCours: string): Observable<AccueilCourdCard> {
-    return this.http.get<AccueilCourdCard>(`${this.apiUrl}/name/${nameCours}`);
+    return from(api.get<AccueilCourdCard>(`accueil-cours-cards/name/${nameCours}`)).pipe(
+      map((response) => response.data),
+    );
   }
 }

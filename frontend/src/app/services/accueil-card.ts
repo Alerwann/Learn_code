@@ -1,20 +1,17 @@
-import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { from, map, Observable } from 'rxjs';
 import { AccueilCard } from '../feature/models/accueil-card/accueil-card.model';
+import api from './api';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AccueilCardService {
-  private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8000/accueil-cards';
-
   getCards(): Observable<AccueilCard[]> {
-    return this.http.get<AccueilCard[]>(this.apiUrl);
+    return from(api.get<AccueilCard[]>('accueil-cards')).pipe(map((response) => response.data));
   }
 
   getCardById(id: string): Observable<AccueilCard> {
-    return this.http.get<AccueilCard>(`${this.apiUrl}/${id}`);
+    return from(api.get<AccueilCard>(`accueil-cards/${id}`)).pipe(map((response) => response.data));
   }
 }

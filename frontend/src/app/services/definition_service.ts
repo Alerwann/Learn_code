@@ -1,36 +1,46 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { from, map, Observable } from 'rxjs';
 import { DefinitionIn, DefinitionOut } from '../shared/models/definition_model.model';
+import api from './api';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DefinitionService {
-  private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8000/definition';
+  private readonly apiUrl = 'definition';
 
   getDefinitions(): Observable<DefinitionOut[]> {
-    return this.http.get<DefinitionOut[]>(this.apiUrl);
+    return from(api.get<DefinitionOut[]>(this.apiUrl)).pipe(map((response) => response.data));
   }
 
   getDefinitionById(def_id: number): Observable<DefinitionOut> {
-    return this.http.get<DefinitionOut>(`${this.apiUrl}/${def_id}`);
+    return from(api.get<DefinitionOut>(`${this.apiUrl}/${def_id}`)).pipe(
+      map((response) => response.data),
+    );
   }
 
   getDefinitionByCategory(def_category: string): Observable<DefinitionOut[]> {
-    return this.http.get<DefinitionOut[]>(`${this.apiUrl}/category/${def_category}`);
+    return from(api.get<DefinitionOut[]>(`${this.apiUrl}/category/${def_category}`)).pipe(
+      map((response) => response.data),
+    );
   }
 
   createDefinition(payload: DefinitionIn): Observable<DefinitionOut> {
-    return this.http.post<DefinitionOut>(this.apiUrl, payload);
+    return from(api.post<DefinitionOut>(this.apiUrl, payload)).pipe(
+      map((response) => response.data),
+    );
   }
 
   updateDefinition(def_id: number, payload: DefinitionIn): Observable<DefinitionOut> {
-    return this.http.put<DefinitionOut>(`${this.apiUrl}/${def_id}`, payload);
+    return from(api.put<DefinitionOut>(`${this.apiUrl}/${def_id}`, payload)).pipe(
+      map((response) => response.data),
+    );
   }
 
   deleteDefinition(def_id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${def_id}`);
+    return from(api.delete<void>(`${this.apiUrl}/${def_id}`)).pipe(
+      map((response) => response.data),
+    );
   }
 }

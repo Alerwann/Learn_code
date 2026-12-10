@@ -1,33 +1,41 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { from, map, Observable } from 'rxjs';
 import { BaliseInfoIn, BaliseInfoOut } from '../feature/models/html/balise-info.model';
+import api from './api';
 
 @Injectable({
   providedIn: 'root',
 })
 export class BaliseInfoService {
-  private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8000/balises';
+  apiUrl = 'balises';
 
   getBalises(limit = 100, offset = 0): Observable<BaliseInfoOut[]> {
     const params = new HttpParams().set('limit', limit).set('offset', offset);
-    return this.http.get<BaliseInfoOut[]>(this.apiUrl, { params });
+    return from(api.get<BaliseInfoOut[]>(this.apiUrl, { params })).pipe(
+      map((response) => response.data),
+    );
   }
 
   getBaliseById(id: number): Observable<BaliseInfoOut> {
-    return this.http.get<BaliseInfoOut>(`${this.apiUrl}/${id}`);
+    return from(api.get<BaliseInfoOut>(`${this.apiUrl}/${id}`)).pipe(
+      map((response) => response.data),
+    );
   }
 
   createBalise(payload: BaliseInfoIn): Observable<BaliseInfoOut> {
-    return this.http.post<BaliseInfoOut>(this.apiUrl, payload);
+    return from(api.post<BaliseInfoOut>(this.apiUrl, payload)).pipe(
+      map((response) => response.data),
+    );
   }
 
   updateBalise(id: number, payload: BaliseInfoIn): Observable<BaliseInfoOut> {
-    return this.http.put<BaliseInfoOut>(`${this.apiUrl}/${id}`, payload);
+    return from(api.put<BaliseInfoOut>(`${this.apiUrl}/${id}`, payload)).pipe(
+      map((response) => response.data),
+    );
   }
 
   deleteBalise(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    return from(api.delete<void>(`${this.apiUrl}/${id}`)).pipe(map((response) => response.data));
   }
 }

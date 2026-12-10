@@ -1,28 +1,33 @@
 import type { SearchErrorIn, SearchErrorOut } from '../feature/models/html/search-error.model';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { from, map, Observable } from 'rxjs';
+import api from './api';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SearchErrorService {
-  private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8000/searcherror';
+  private readonly apiUrl = 'searcherror';
 
   create(payload: SearchErrorIn) {
-    return this.http.post<SearchErrorIn>(this.apiUrl, payload);
+    return from(api.post<SearchErrorIn>(this.apiUrl, payload));
   }
 
   getById(search_error_id: number): Observable<SearchErrorOut> {
-    return this.http.get<SearchErrorOut>(`${this.apiUrl}/${search_error_id}`);
+    return from(api.get<SearchErrorOut>(`${this.apiUrl}/${search_error_id}`)).pipe(
+      map((response) => response.data),
+    );
   }
 
   getBySubject(subject_name: string): Observable<SearchErrorOut[]> {
-    return this.http.get<SearchErrorOut[]>(`${this.apiUrl}/subject/${subject_name}`);
+    return from(api.get<SearchErrorOut[]>(`${this.apiUrl}/subject/${subject_name}`)).pipe(
+      map((response) => response.data),
+    );
   }
 
   deleteSearchError(search_error_id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${search_error_id}`);
+    return from(api.delete<void>(`${this.apiUrl}/${search_error_id}`)).pipe(
+      map((response) => response.data),
+    );
   }
 }
