@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { SectionCours } from '../../../../shared/section-cours/section-cours';
+import { SectionCours } from '../../../shared/section-cours/section-cours';
 
 @Component({
   imports: [SectionCours],

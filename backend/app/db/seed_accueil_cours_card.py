@@ -9,7 +9,14 @@ DEFAULT_ACCUEIL_COURS_CARDS: list[AccueilCoursCardIn] = [
         where="MDN est la référence pour la documentation de HTML. Toutes les balises sont répertoriées et il permet de tester directement pour mieux comprendre.",
         how="L'apprentissage de l'html est peu fun sans le CSS. En effet le html pur affiche du text noir sur fond blanc. Il est plus interessant est donc de l'apprendre en même temps que le css. Il est évident que la pratique reste la meilleure méthode pour retenir.",
         rules="Pour la plus part des balises retient : 'Quand tu l'ouvres, tu la fermes!' Le référencement sur google actuellement, se base sur les pages HTML. Il faut donc en prendre soin. S'il y a un grand nombre de balises c'est qu'elles sont toutes utiles! N'utilises pas que des 'div' mais soit précis!",
-    )
+    ),
+    AccueilCoursCardIn(
+        nameCours="CSS",
+        why="CSS est l'architèque d'intérieur de votre page. Cela permet de styliser votre site et de le rendre responsive (Qui s'adapte à toutes les tailles d'écran).",
+        where="MDN est la référence pour la documentation de CSS. Toutes les structures et possibilités sont répertoriées sur ce site.",
+        how="Faites une page basique en html et amusez vous ! Crées des choses immondes ou magnifiques mais le principal c'est de pratiquer.",
+        rules="Ne jamais oublier d'importer le fichier CSS dans la page html. Pensez à regrouper les éléments qui ont le même style dans des classes. Organisez proprement et commentez ce que vous faite.",
+    ),
 ]
 
 

@@ -1,12 +1,13 @@
 import { Routes } from '@angular/router';
 import { Home } from './feature/home/home';
-import { HtmlCours } from './feature/HTML/cours/html-cours/html-cours';
+import { HtmlCours } from './feature/HTML/html-cours/html-cours';
 import { HomeCours } from './feature/home-cours/home-cours';
 import { Accueil } from './feature/list-cours/accueil/accueil';
 import { HomeExercice } from './feature/exercices/home-exercice/home-exercice';
 
 import { SearchError } from './feature/exercices/searcherror/searcherror';
 import { Qcm } from './feature/exercices/qcm/qcm';
+import { CssCours } from './feature/css/css-cours/css-cours';
 
 export const routes: Routes = [
   {
@@ -37,8 +38,15 @@ export const routes: Routes = [
     component: Qcm,
   },
 
+  // Liste des routes pour l'accueil des cours
+
   {
     path: 'lesson/html/cours',
     component: HtmlCours,
+  },
+
+  {
+    path: 'lesson/css/cours',
+    component: CssCours,
   },
 ];
