@@ -95,7 +95,7 @@ services:
         condition: service_healthy
       mongodb:
         condition: service_healthy
-    command: uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --reload
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     networks:
       - codelearn_net
 
@@ -109,7 +109,7 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
-    environement:
+    environment:
       - VITE_API_URL=${VITE_API_URL}
     command: npx ng serve --host 0.0.0.0 --poll 2000
     depends_on:

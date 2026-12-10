@@ -5,6 +5,7 @@ from app.api.routes import (
     accueil_cours_card,
     balise_info,
     definition,
+    qcm,
     search_error,
 )
 from app.core.config import settings
@@ -49,6 +50,7 @@ app.include_router(accueil_cours_card.router)
 app.include_router(balise_info.router)
 app.include_router(definition.router)
 app.include_router(search_error.router)
+app.include_router(qcm.router)
 
 
 @app.get("/health", status_code=status.HTTP_200_OK)

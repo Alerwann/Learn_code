@@ -1,4 +1,4 @@
-import type { SearchErrorIn, SearchErrorOut } from '../feature/models/html/search-error.model';
+import type { SearchErrorIn, SearchErrorOut } from '../feature/models/exercices/search-error.model';
 import { Injectable } from '@angular/core';
 import { from, map, Observable } from 'rxjs';
 import api from './api';

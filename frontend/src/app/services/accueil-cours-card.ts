@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+
 import { from, map, Observable } from 'rxjs';
-import { AccueilCourdCard } from '../feature/models/html/accueil-cours-card.model';
+import { AccueilCourdCard } from '../feature/models/cours/accueil-cours-card.model';
 import api from './api';
 
 @Injectable({

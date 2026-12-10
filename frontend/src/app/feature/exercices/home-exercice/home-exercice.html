@@ -6,14 +6,25 @@
     Exercices de {{ nameExo() }}
   </h2>
 
-  <div class="grid grid-cols-2 content-center items-center bg-amber-50 p-8 text-center">
-    <section class="flex flex-col gap-4">
+  <div
+    class="grid grid-cols-2 gap-8 content-center items-center bg-linear-to-t from-green-50 to-amber-100 p-8 text-center"
+  >
+    <section class="flex flex-col gap-4 hover:scale-105">
       <h3 class="text-4xl font-bold">Cherche l'erreur</h3>
       <a [routerLink]="['/exercices/searcherror', nameExo()]"
         ><img
-          src="images/html/Vignette-faux.webp"
+          src="images/exercices/searcherror.webp"
           alt="Image représentant un code erroné rayé et avec écrit Faux en gros"
       /></a>
+    </section>
+    <section class="flex flex-col gap-4 hover:scale-105">
+      <h3 class="text-4xl font-bold">QCM</h3>
+      <a [routerLink]="['/exercices/qcm', nameExo()]">
+        <img
+          src="images/exercices/qcm.webp"
+          alt="dessin d'un personnage qui s'interroge devant le choix de 3 cases"
+        />
+      </a>
     </section>
   </div>
 </div>

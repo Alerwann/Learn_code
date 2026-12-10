@@ -1,0 +1,63 @@
+<div class="py-16 px-8">
+  @if (currentItem(); as item) {
+    <div class="rounded-3xl p-8 bg-linear-to-b from-green-50 to-red-50 text-center">
+      <h2 class="text-6xl font-extrabold">QCM {{ currentItem().subject_name.toUpperCase() }}</h2>
+      <p class="text-2xl text-red-500">* Une seule réponse n'est possible pour chaque question *</p>
+
+      <section title="question reponse" class="text-2xl flex flex-col gap-16">
+        <h3>Question {{ index() + 1 }} / {{ items().length }}</h3>
+        <p class="text-center">{{ currentItem().qcm_question }}</p>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="gap-8 flex flex-col items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            @for (answer of currentItem().qcm_answer; track answer.answer; let index = $index) {
+              <div
+                class="flex gap-4 border-2 px-8 py-4 rounded-2xl items-center"
+                [class]="
+                  !showSoluce()
+                    ? 'bg-linear-to-t from-amber-50 to-green-50'
+                    : currentItemAnswer()[index].is_correct
+                      ? 'bg-linear-to-t from-green-50 to-green-200'
+                      : 'bg-linear-to-t from-red-50 to-red-200'
+                "
+              >
+                <input
+                  type="radio"
+                  [id]="answer.answer"
+                  class="hover:scale-150"
+                  [value]="answer.answer"
+                  formControlName="selectedValue"
+                />
+                <label for="answer.answer" class="text-left">{{ answer.answer }} </label>
+              </div>
+            }
+          </div>
+
+          <button
+            type="submit"
+            class="bg-size-[200%_200%] hover:bg-bottom-left hover:scale-105 bg-top-right bg-linear-to-bl from-amber-100 to-green-200 px-4 py-2 rounded-2xl text-2xl border-2 border-green-500 transition-all duration-500 font-bold disabled:bg-none disabled:bg-gray-700 disabled:border-gray-500 disabled:text-gray-400 disabled:cursor-not-allowed disabled:scale-100"
+          >
+            Valider
+          </button>
+        </form>
+      </section>
+    </div>
+  }
+  <div class="w-full flex flex-col md:flex-row justify-center gap-8 mt-8">
+    <button
+      type="button"
+      [disabled]="!canGoPrev()"
+      class="bg-size-[200%_200%] hover:bg-bottom-left hover:scale-105 bg-top-right bg-linear-to-bl from-amber-100 to-green-200 px-4 py-2 rounded-2xl text-2xl border-2 border-green-500 transition-all duration-500 font-bold disabled:bg-none disabled:bg-gray-700 disabled:border-gray-500 disabled:text-gray-400 disabled:cursor-not-allowed disabled:scale-100"
+      (click)="soustractIndex(index())"
+    >
+      Précédent
+    </button>
+    <button
+      type="button"
+      [disabled]="!canGoNext()"
+      class="bg-size-[200%_200%] hover:bg-bottom-left hover:scale-105 bg-top-right bg-linear-to-bl from-amber-100 to-green-200 px-4 py-2 rounded-2xl text-2xl border-2 border-green-500 transition-all duration-500 font-bold disabled:bg-none disabled:bg-gray-700 disabled:border-gray-500 disabled:text-gray-400 disabled:cursor-not-allowed disabled:scale-100"
+      (click)="addIndex(index())"
+    >
+      Suivant
+    </button>
+  </div>
+</div>
