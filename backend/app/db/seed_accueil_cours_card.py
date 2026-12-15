@@ -17,6 +17,13 @@ DEFAULT_ACCUEIL_COURS_CARDS: list[AccueilCoursCardIn] = [
         how="Faites une page basique en html et amusez vous ! Crées des choses immondes ou magnifiques mais le principal c'est de pratiquer.",
         rules="Ne jamais oublier d'importer le fichier CSS dans la page html. Pensez à regrouper les éléments qui ont le même style dans des classes. Organisez proprement et commentez ce que vous faite.",
     ),
+    AccueilCoursCardIn(
+        nameCours="GIT",
+        why="Git est un système de versonnage, c'est à dire qu'il sauvegarde le code avec toutes les modifications. Github quand a lui permet de sauvegarder les versions dans un cloud et donc rend le partage accessible.",
+        where="Github à son propre site de documentation : https://docs.github.com/fr",
+        how="L'apprentissage se fera au fur et à mesure en sauvegardant de façon régulière",
+        rules="Toutes les modifications doivent être sauvegarder. Il vaut mieux trop d'envoie que de perdre son code. Soyez claire dans les messages envoyés dans les sauvegardes.",
+    ),
 ]
 
 

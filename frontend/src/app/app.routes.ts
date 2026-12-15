@@ -8,6 +8,7 @@ import { HomeExercice } from './feature/exercices/home-exercice/home-exercice';
 import { SearchError } from './feature/exercices/searcherror/searcherror';
 import { Qcm } from './feature/exercices/qcm/qcm';
 import { CssCours } from './feature/css/css-cours/css-cours';
+import { GitCours } from './feature/git-github/git-cours/git-cours';
 
 export const routes: Routes = [
   {
@@ -48,5 +49,10 @@ export const routes: Routes = [
   {
     path: 'lesson/css/cours',
     component: CssCours,
+  },
+
+  {
+    path: 'lesson/git/cours',
+    component: GitCours,
   },
 ];

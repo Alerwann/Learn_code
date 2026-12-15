@@ -1,0 +1,66 @@
+<div
+  class="bg-linear-to-b from-amber-50 to-green-200 grid grid-cols-1 gap-4 items-center p-8 md:px-15 text-center"
+>
+  <h2 class="text-5xl font-bold pb-8">Initialisation d'un projet</h2>
+  <app-section-cours>
+    <ng-content titre>Installation de GIT sur son ordinateur</ng-content>
+    <ng-content contenu>
+      <p>
+        La première chose à faire est d'installer git sur son ordinateur. Git est compatible avec
+        windows, mac et Linux.
+      </p>
+
+      <p>
+        Il suffit d'aller sur le lien :
+        <a
+          href="https://git-scm.com/install/"
+          target="_blank"
+          class="text-blue-500 underline-offset-4 underline"
+          >https://git-scm.com/install/</a
+        >
+        et de suivre les instructions suivant votre système d'exploitation.
+      </p>
+    </ng-content>
+  </app-section-cours>
+  <app-section-cours>
+    <ng-content titre>Créer un compte Github</ng-content>
+    <ng-content contenu>
+      <p>
+        Une fois git installer, il faut aller sur :
+        <a
+          href="https://github.com/"
+          target="_blank"
+          class="text-blue-500 underline-offset-4 underline"
+          >https://github.com/</a
+        >
+        et créer son profil.
+      </p>
+
+      <p>
+        Faites attention du pseudo utilisé, si vous partagez le lien à des fin professionnelles, le
+        pseudo apparaitra dans l'adresse du lien.
+      </p>
+    </ng-content>
+  </app-section-cours>
+  <app-section-cours>
+    <ng-content titre>Créer le lien entre VSCode et Git/Github</ng-content>
+    <ng-content contenu>
+      <p>
+        Une fois les 2 actions précédentes faites il va falloir initialiser le lien entre VSCode Git
+        et Github.
+      </p>
+      <p>
+        Première étape entrer son nom et email pour lier VSCode et Git avec les commandes suivantes
+        en remplaçant your-name et your-mail par vos informations professionnelles :
+      </p>
+      <p class="ml-8 flex flex-col border-2 bg-black text-white px-8 py-4 rounded-2xl">
+        <code>git config --global user.name "&lt;your-name&gt;"</code>
+        <code>git config --global user.mail "&lt;your-mail&gt;"</code>
+      </p>
+      <p>
+        Ensuite on va lier Github et Vscode. Le logo github apparait dans la barre de navigation à
+        gauche. Il suffit ensuite de se connecter en cliquant sur le bouton "Sign In".
+      </p>
+    </ng-content>
+  </app-section-cours>
+</div>
