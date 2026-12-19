@@ -6,6 +6,7 @@ from app.api.routes import (
     balise_info,
     definition,
     qcm,
+    role,
     search_error,
 )
 from app.core.config import settings
@@ -51,6 +52,7 @@ app.include_router(balise_info.router)
 app.include_router(definition.router)
 app.include_router(search_error.router)
 app.include_router(qcm.router)
+app.include_router(role.router)
 
 
 @app.get("/health", status_code=status.HTTP_200_OK)
