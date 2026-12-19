@@ -42,3 +42,8 @@ INSERT INTO search_error_exo(search_error_question,search_error_response,search_
 ('Combien il y a d''erreur ?', 2,'Il y a 2 erreurs, La balise DOCTYPE et le header. DOCTYPE est l''exception qui confirme la règle, elle ne se ferme pas. La balise <header> est hors du body','https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_2.webp','html'),
 ('À partir de quelle ligne il y a des erreurs ?', 19,'Il manque le / dans la balise de fermeture de <a> pour les 2 liens.', 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_3.webp','html' ),
 ('À quelle ligne se trouve l''erreur ?', 8,'La balise titre dans le head devrait être <title>','https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_4.webp','html');
+
+INSERT INTO role(role_name) VALUES
+('admin'),
+('learner');
+

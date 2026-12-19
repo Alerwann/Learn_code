@@ -29,3 +29,18 @@ CREATE TABLE search_error_exo(
     subject_name VARCHAR(255) NOT NULL,
     CONSTRAINT fk_search_subject FOREIGN KEY (subject_name) REFERENCES subject_learn(subject_name)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE role(
+    role_id INT AUTO_INCREMENT PRIMARY KEY,
+    role_name VARCHAR(50) NOT NULL
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE users(
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_pseudo VARCHAR(50) NOT NULL,
+    user_email VARCHAR(255) NOT NULL,
+    user_password VARCHAR(255) NOT NULL,
+    user_status BOOLEAN DEFAULT TRUE,
+    user_role int DEFAULT 2,
+    CONSTRAINT fk_user_role FOREIGN KEY (user_role) REFERENCES role(role_id)
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
