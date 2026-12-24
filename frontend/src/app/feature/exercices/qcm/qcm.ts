@@ -23,7 +23,7 @@ export class Qcm {
     { initialValue: [] },
   );
 
-  index = signal(3);
+  index = signal(0);
   showSoluce = signal(false);
 
   currentItem = computed(() => this.items()[this.index()] ?? null);
