@@ -60,6 +60,48 @@ DEFAULT_QCM: list[QcmIn] = [
         ],
         subject_name="html",
     ),
+    QcmIn(
+        qcm_num_question="css-1",
+        qcm_question="Dans ma page HTML j'ai plusieurs paragraphe. J'aimerai qu'un seule soit en gras. Quel selecteur je vais utiliser ?",
+        qcm_answer=[
+            QcmAnswer(answer=".p", is_correct=False),
+            QcmAnswer(answer="*", is_correct=False),
+            QcmAnswer(answer="p", is_correct=False),
+            QcmAnswer(answer="#id_paragraphe", is_correct=True),
+        ],
+        subject_name="css",
+    ),
+    QcmIn(
+        qcm_num_question="css-2",
+        qcm_question="Je souhaite que l'arrière plan d'une section soit un dégradé de couleur. Quelle propriété je vais modifier ",
+        qcm_answer=[
+            QcmAnswer(answer="background", is_correct=True),
+            QcmAnswer(answer="background-color", is_correct=False),
+            QcmAnswer(answer="background-image", is_correct=False),
+            QcmAnswer(answer="background-clip", is_correct=False),
+        ],
+        subject_name="css",
+    ),
+    QcmIn(
+        qcm_num_question="css-3",
+        qcm_question="Avec uniquement CSS je ne peux pas faire d'animations",
+        qcm_answer=[
+            QcmAnswer(answer="Vrai", is_correct=False),
+            QcmAnswer(answer="Faux", is_correct=True),
+        ],
+        subject_name="css",
+    ),
+    QcmIn(
+        qcm_num_question="css-4",
+        qcm_question="Je souhaite modifier tous les li qui sont dans un ul avec un id modifier_liste. Sur ma page, il y a d'autres li mais qui ne doivent pas être modifié. Quel sélecteur doit être utilisé?",
+        qcm_answer=[
+            QcmAnswer(answer="li>ul", is_correct=False),
+            QcmAnswer(answer="ul.li", is_correct=False),
+            QcmAnswer(answer="#modifier_liste li", is_correct=True),
+            QcmAnswer(answer="#modifier_liste.li", is_correct=False),
+        ],
+        subject_name="css",
+    ),
 ]
 
 

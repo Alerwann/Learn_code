@@ -32,10 +32,9 @@ INSERT INTO all_definition(def_name,def_description,def_category) VALUES
 INSERT INTO subject_learn(subject_name,subject_theme) VALUES
 ('HTML','Frontend'), 
 ('CSS','Frontend'),
-('JavaScript', 'Frontend et Backend'),
 ('Git/GitHub', 'Setup'),
-('Terminal','CLI'),
-('Docker','Setup');
+('JavaScript', 'Frontend et Backend');
+
 
 INSERT INTO search_error_exo(search_error_question,search_error_response,search_error_explication, search_error_img,subject_name) VALUES
 ('À quelle ligne se trouve l''erreur ?',16,'Toutes les balises doivent être ouvertes et fermées. Hors, la div de la ligne 16 n''a pas de balise fermante', 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_1.webp','html' ),
