@@ -25,20 +25,6 @@ DEFAULT_ACCUEIL_CARDS: list[AccueilCardCreate] = [
         niveau=DifficulteEnum.MOYEN,
         lien="git",
     ),
-    AccueilCardCreate(
-        title="Environnements avec Docker",
-        description="Lancer des services isolés et orchestrer avec Compose.",
-        theme=ThemeEnum.SETUP,
-        niveau=DifficulteEnum.DIFFICILE,
-        lien="docker",
-    ),
-    AccueilCardCreate(
-        title="Navigation efficace en CLI",
-        description="Commandes shell, droits fichiers et scripts courants.",
-        theme=ThemeEnum.CLI,
-        niveau=DifficulteEnum.FACILE,
-        lien="cli",
-    ),
 ]
 
 
