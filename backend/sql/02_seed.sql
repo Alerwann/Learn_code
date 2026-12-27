@@ -41,7 +41,13 @@ INSERT INTO search_error_exo(search_error_question,search_error_response,search_
 ('À quelle ligne se trouve l''erreur ?',16,'Toutes les balises doivent être ouvertes et fermées. Hors, la div de la ligne 16 n''a pas de balise fermante', 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_1.webp','html' ),
 ('Combien il y a d''erreur ?', 2,'Il y a 2 erreurs, La balise DOCTYPE et le header. DOCTYPE est l''exception qui confirme la règle, elle ne se ferme pas. La balise <header> est hors du body','https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_2.webp','html'),
 ('À partir de quelle ligne il y a des erreurs ?', 19,'Il manque le / dans la balise de fermeture de <a> pour les 2 liens.', 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_3.webp','html' ),
-('À quelle ligne se trouve l''erreur ?', 8,'La balise titre dans le head devrait être <title>','https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_4.webp','html');
+('À quelle ligne se trouve l''erreur ?', 8,'La balise titre dans le head devrait être <title>','https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/html/erreur_screen_4.webp','html'),
+
+('À quelle ligne se trouve l''erreur ?',7,"Head n'est pas une balise qui admet un style. Il faut remplacer par header pour modifier l'entête", 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/css/error_screen_1.png','css' ),
+('À quelle ligne se trouve l''erreur ?', 8,"L'import du css est faux. On voit au dessus de l'onglet de droite le chemin est asset/css/style.css",'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/css/error_screen_2.png','css'),
+('À quelle ligne se trouve l''erreur ?', 3,"gran_titre est une classe et non un id. Le selecteur est donc .grand_titre", 'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/css/error_screen_3.png','css' ),
+('À quelle ligne se trouve l''erreur ?', 17,"Pour utiliser flex-direction il faut déjà indiquer que display:flex",'https://pub-af5bd471a6184be9b1e95415641301a4.r2.dev/css/error_screen_4.png','css');
+
 
 INSERT INTO role(role_name) VALUES
 ('admin'),
